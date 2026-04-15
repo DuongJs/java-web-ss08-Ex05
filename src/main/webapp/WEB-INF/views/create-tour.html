@@ -1,0 +1,48 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head>
+  <title>Tạo Tour Mới</title>
+  <style>
+    .error-text { color: red; font-size: 0.9em; margin-top: 5px; }
+    .form-group { margin-bottom: 15px; }
+  </style>
+</head>
+<body>
+<h2>Thêm Mới Tour Du Lịch</h2>
+
+<form action="#" th:action="@{/tour/create}" th:object="${tour}" method="post">
+
+  <div class="form-group">
+    <label>Mã Tour:</label>
+    <input type="text" th:field="*{tourCode}" placeholder="VD: VN_12345"/>
+    <div class="error-text" th:if="${#fields.hasErrors('tourCode')}" th:errors="*{tourCode}"></div>
+  </div>
+
+  <div class="form-group">
+    <label>Giá người lớn (VNĐ):</label>
+    <input type="number" th:field="*{adultPrice}"/>
+    <div class="error-text" th:if="${#fields.hasErrors('adultPrice')}" th:errors="*{adultPrice}"></div>
+  </div>
+
+  <div class="form-group">
+    <label>Giá trẻ em (VNĐ):</label>
+    <input type="number" th:field="*{childPrice}"/>
+    <div class="error-text" th:if="${#fields.hasErrors('childPrice')}" th:errors="*{childPrice}"></div>
+  </div>
+
+  <div class="form-group">
+    <label>Ngày khởi hành:</label>
+    <input type="date" th:field="*{startDate}"/>
+    <div class="error-text" th:if="${#fields.hasErrors('startDate')}" th:errors="*{startDate}"></div>
+  </div>
+
+  <div class="form-group">
+    <label>Ngày kết thúc:</label>
+    <input type="date" th:field="*{endDate}"/>
+    <div class="error-text" th:if="${#fields.hasErrors('endDate')}" th:errors="*{endDate}"></div>
+  </div>
+
+  <button type="submit">Tạo Tour</button>
+</form>
+</body>
+</html>
